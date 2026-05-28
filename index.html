@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday - A Special Gift</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- AOS for scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #FFB6D9;
+            --light-purple: #E8D5F2;
+            --cream: #FFF8F3;
+            --lavender: #D4C5F9;
+            --soft-pink: #FFE5F0;
+            --dark-pink: #FF69B4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FFF8F3 0%, #FFE5F0 50%, #E8D5F2 100%);
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+
+        .dancing-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFB6D9 0%, #E8D5F2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 1s ease-in-out 2.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-text {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FF69B4, #D4C5F9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading-dots {
+            font-size: 2rem;
+            margin-top: 1rem;
+            letter-spacing: 0.5rem;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FFB6D9, #D4C5F9, #FFB6D9);
+            width: 0%;
+            z-index: 9998;
+            box-shadow: 0 0 20px rgba(255, 182, 217, 0.6);
+        }
+
+        /* Cursor Glow */
+        .cursor-glow {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(255, 182, 217, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9997;
+            box-shadow: 0 0 15px rgba(255, 182, 217, 0.3);
+            display: none;
+        }
+
+        @media (min-width: 1024px) {
+            .cursor-glow {
+                display: block;
+            }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(255, 182, 217, 0.1);
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Glow pulse */
+        @keyframes glow-pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 182, 217, 0.4), 0 0 40px rgba(212, 197, 249, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255, 182, 217, 0.6), 0 0 60px rgba(212, 197, 249, 0.4);
+            }
+        }
+
+        .glow-pulse {
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        /* Floating hearts */
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            font-size: 2rem;
+            animation: float-up 4s linear forwards;
+        }
+
+        /* Sparkle effect */
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        /* Button hover effects */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFB6D9, #D4C5F9);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 182, 217, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 182, 217, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Section transitions */
+        section {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Typing animation */
+        .typing {
+            overflow: hidden;
+            border-right: 3px solid #FFB6D9;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+            from, to {
+                border-right-color: transparent;
+            }
+            50% {
+                border-right-color: #FFB6D9;
+            }
+        }
+
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 182, 217, 0.2);
+        }
+
+        /* Gradient animated background */
+        .gradient-bg {
+            background: linear-gradient(45deg, #FFB6D9, #E8D5F2, #FFE5F0, #D4C5F9);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Image zoom on hover */
+        .image-zoom {
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .image-zoom img {
+            transition: transform 0.4s ease;
+        }
+
+        .image-zoom:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Polaroid style */
+        .polaroid {
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: rotate(-2deg);
+            transition: all 0.3s ease;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        /* Music toggle */
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+            background: rgba(255, 182, 217, 0.9);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 182, 217, 0.3);
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 182, 217, 0.5);
+        }
+
+        /* Hearts animation */
+        .heart-animation {
+            display: inline-block;
+            animation: heart-beat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heart-beat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.3);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* Countdown style */
+        .countdown-item {
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.2), rgba(212, 197, 249, 0.2));
+            border: 2px solid rgba(255, 182, 217, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            border-color: rgba(255, 182, 217, 0.6);
+            box-shadow: 0 0 20px rgba(255, 182, 217, 0.2);
+        }
+
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFB6D9, #D4C5F9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Special name animation for Beatrice */
+        .beatrice-name {
+            background: linear-gradient(135deg, #FF69B4, #FFB6D9, #D4C5F9, #FF69B4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-text-flow 8s ease infinite;
+        }
+
+        @keyframes gradient-text-flow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Animated heart burst around name */
+        @keyframes heartBurst {
+            0% {
+                transform: scale(0) translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) translateY(-30px);
+                opacity: 0;
+            }
+        }
+
+        .heart-burst {
+            animation: heartBurst 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-text dancing-script" style="font-size: 2.5rem; margin-bottom: 1rem;">Happy Birthday</div>
+            <div class="loading-text dancing-script" style="font-size: 4rem; margin-bottom: 1rem; background: linear-gradient(135deg, #FF69B4, #FFB6D9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Beatrice 💖</div>
+            <div class="loading-dots">✨ ✨ ✨</div>
+        </div>
+    </div>
+
+    <!-- Background Audio -->
+    <audio id="bgMusic" loop>
+        <source src="https://p.scdn.co/mp3-preview/1301WleyT98MSxVHPZCA6M" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Toggle Button -->
+    <button class="music-toggle" id="musicToggle" title="Toggle Music">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <!-- HERO SECTION -->
+    <section class="hero min-h-screen w-full gradient-bg flex items-center justify-center relative overflow-hidden">
+        <div id="particles"></div>
+        
+        <div class="container mx-auto px-4 text-center z-10 relative" data-aos="fade-up" data-aos-duration="1000">
+            <div class="mb-8 float-animation">
+                <span class="text-6xl">💝</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-4 dancing-script" style="background: linear-gradient(135deg, #FF69B4, #D4C5F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                Happy Birthday
+            </h1>
+            
+            <h2 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-8 dancing-script" style="background: linear-gradient(135deg, #FFB6D9, #FF69B4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: float 3s ease-in-out infinite;">
+                Beatrice
+            </h2>
+            
+            <p class="text-2xl md:text-3xl text-gray-600 mb-4 max-w-3xl mx-auto dancing-script" data-aos="fade-up" data-aos-delay="200">
+                To The Most Beautiful Girl In My World
+            </p>
+            
+            <p class="text-lg text-gray-500 mb-10 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="400">
+                Every moment with you feels special. Today, I celebrate you. 💕
+            </p>
+            
+            <button class="btn-primary text-lg" id="openSurpriseBtn" data-aos="fade-up" data-aos-delay="600">
+                Scroll Down to See More 💝
+            </button>
+
+            <!-- Floating hearts in hero -->
+            <div class="absolute top-20 left-10 text-4xl opacity-60 float-animation">💗</div>
+            <div class="absolute top-40 right-10 text-3xl opacity-50 float-animation" style="animation-delay: 0.5s;">💖</div>
+            <div class="absolute bottom-20 left-20 text-2xl opacity-40 float-animation" style="animation-delay: 1s;">💕</div>
+            <div class="absolute bottom-40 right-20 text-3xl opacity-50 float-animation" style="animation-delay: 1.5s;">✨</div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- ABOUT BEATRICE SECTION -->
+    <section class="py-20 px-4 relative">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-4 dancing-script" data-aos="fade-up">
+                <span style="background: linear-gradient(135deg, #FF69B4, #D4C5F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">About Beatrice</span>
+            </h2>
+            <p class="text-center text-gray-500 mb-16 text-lg" data-aos="fade-up" data-aos-delay="100">
+                The Girl Who Makes My World Better
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1: Why She's Special -->
+                <div class="glass rounded-3xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mb-6 text-5xl">
+                        <i class="fas fa-heart" style="color: #FF69B4;"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-700">Your Heart</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Beatrice, you have the most beautiful, kind-hearted soul. You light up every room with your genuine smile and warmth. The way you make everyone around you feel valued and loved is something truly special. Your compassion knows no bounds. 💕
+                    </p>
+                </div>
+
+                <!-- Card 2: Your Strength -->
+                <div class="glass rounded-3xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mb-6 text-5xl">
+                        <i class="fas fa-star" style="color: #D4C5F9;"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-700">Your Strength</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        The way you face challenges with grace and determination inspires me every single day. You're stronger than you realize, Beatrice. Your resilience, your passion, and the way you never give up on your dreams make you absolutely incredible. Keep being that amazing person. ✨
+                    </p>
+                </div>
+
+                <!-- Card 3: Your Smile -->
+                <div class="glass rounded-3xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mb-6 text-5xl">
+                        <i class="fas fa-grin-sparkles" style="color: #FFB6D9;"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-700">That Smile</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Beatrice, your smile is my favorite thing in the world. It has the power to brighten my darkest days and make everything feel okay. When I see you smile, I know everything is going to be alright. You make the world so much more beautiful. 😊💖
+                    </p>
+                </div>
+
+                <!-- Card 4: Bringing Joy -->
+                <div class="glass rounded-3xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="400">
+                    <div class="mb-6 text-5xl">
+                        <i class="fas fa-crown" style="color: #FFB6D9;"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-700">You Make Life Beautiful</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Being with you is like living in a dream. You bring so much joy, laughter, and love into my life. Every moment with you is a gift, Beatrice. You make even ordinary days feel extraordinary. Thank you for that. 🌸
+                    </p>
+                </div>
+
+                <!-- Card 5: Your Dreams -->
+                <div class="glass rounded-3xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="500">
+                    <div class="mb-6 text-5xl">
+                        <i class="fas fa-rocket" style="color: #D4C5F9;"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-700">Your Dreams Matter</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        I believe in you, Beatrice. I believe in your dreams, your potential, and your ability to achieve anything you set your mind to. You're capable of such incredible things. I'm so proud to be your biggest cheerleader. 🚀
+                    </p>
+                </div>
+
+                <!-- Card 6: Forever Grateful -->
+                <div class="glass rounded-3xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="600">
+                    <div class="mb-6 text-5xl">
+                        <i class="fas fa-heart heart-animation" style="color: #FF69B4;"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gray-700">My Greatest Gift</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Beatrice, you are my greatest blessing. Thank you for being in my life, for loving me the way you do, for your patience, your support, and your infinite love. You make me want to be better every single day. I'm forever grateful for you. 💕
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY I LOVE YOU SECTION -->
+    <section class="py-20 px-4 relative">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-4 dancing-script" data-aos="fade-up">
+                <span style="background: linear-gradient(135deg, #FF69B4, #D4C5F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Why I Love You</span>
+            </h2>
+            <p class="text-center text-gray-500 mb-16 text-lg" data-aos="fade-up" data-aos-delay="100">
+                101 reasons would never be enough, but here are some of them...
+            </p>
+
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- Reason 1 -->
+                <div class="glass rounded-2xl p-6 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">💖</span>
+                        <p class="text-gray-600 text-lg">Because your laugh is the most beautiful sound in the world</p>
+                    </div>
+                </div>
+
+                <!-- Reason 2 -->
+                <div class="glass rounded-2xl p-6 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="150">
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">✨</span>
+                        <p class="text-gray-600 text-lg">Because you make me want to be a better person every single day</p>
+                    </div>
+                </div>
+
+                <!-- Reason 3 -->
+                <div class="glass rounded-2xl p-6 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">🌹</span>
+                        <p class="text-gray-600 text-lg">Because you love with your whole heart, without hesitation</p>
+                    </div>
+                </div>
+
+                <!-- Reason 4 -->
+                <div class="glass rounded-2xl p-6 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="250">
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">💫</span>
+                        <p class="text-gray-600 text-lg">Because you're kind to everyone and that kindness radiates from your soul</p>
+                    </div>
+                </div>
+
+                <!-- Reason 5 -->
+                <div class="glass rounded-2xl p-6 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">🌟</span>
+                        <p class="text-gray-600 text-lg">Because you make ordinary moments feel like extraordinary memories</p>
+                    </div>
+                </div>
+
+                <!-- Reason 6 -->
+                <div class="glass rounded-2xl p-6 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="350">
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">🎀</span>
+                        <p class="text-gray-600 text-lg">Because you believe in me even when I don't believe in myself</p>
+                    </div>
+                </div>
+
+                <!-- Reason 7 -->
+                <div class="glass rounded-2xl p-6 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center gap-4">
+                        <span class="text-3xl">💝</span>
+                        <p class="text-gray-600 text-lg">Because you chose me, and there's nothing more precious than that</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORY GALLERY SECTION -->
+    <section class="py-20 px-4 relative bg-white bg-opacity-30">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-4 dancing-script" data-aos="fade-up">
+                <span style="background: linear-gradient(135deg, #FF69B4, #D4C5F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;\">Our Memories Together</span>
+            </h2>
+            <p class="text-center text-gray-500 mb-16 text-lg" data-aos="fade-up" data-aos-delay="100">
+                Every moment with you is a treasure
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Memory Card 1 -->
+                <div class="polaroid image-zoom card-hover" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="h-64 bg-gradient-to-br from-pink-200 to-purple-200 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
+                          <img src="./IMG-20260528-WA0009.jpg" alt="">
+                    </div>
+                    <p class="text-center text-gray-600 text-sm">Beautiful Moments</p>
+                </div>
+
+                <!-- Memory Card 2 -->
+                <div class="polaroid image-zoom card-hover" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="h-64 bg-gradient-to-br from-purple-200 to-pink-200 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
+                          <img src="./IMG-20260528-WA0007.jpg" alt="">
+                    </div>
+                    <p class="text-center text-gray-600 text-sm">Cherished Memories</p>
+                </div>
+
+                <!-- Memory Card 3 -->
+                <div class="polaroid image-zoom card-hover" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="h-64 bg-gradient-to-br from-pink-300 to-purple-200 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
+                         <img src="./IMG-20260528-WA0006.jpg" alt="">
+                    </div>
+                    <p class="text-center text-gray-600 text-sm">Special Moments</p>
+                </div>
+
+                <!-- Memory Card 4 -->
+                <div class="polaroid image-zoom card-hover" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="h-64 bg-gradient-to-br from-purple-300 to-pink-200 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
+                          <img src="./IMG-20260528-WA0005.jpg" alt="">
+                    </div>
+                    <p class="text-center text-gray-600 text-sm">Joyful Times</p>
+                </div>
+
+                <!-- Memory Card 5 -->
+                <div class="polaroid image-zoom card-hover" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="h-64 bg-gradient-to-br from-pink-200 to-purple-300 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
+                          <img src="./IMG-20260528-WA0008.jpg" alt="">
+                    </div>
+                    <p class="text-center text-gray-600 text-sm">Forever Memories</p>
+                </div>
+
+                <!-- Memory Card 6 -->
+                <div class="polaroid image-zoom card-hover" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="h-64 bg-gradient-to-br from-purple-200 to-pink-300 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
+                         <img src="./IMG-20260528-WA0004.jpg" alt="">
+                    </div>
+                    <p class="text-center text-gray-600 text-sm">Happy Moments</p>
+                </div>
+            </div>
+
+            <!-- <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="700">
+                <p class="text-lg text-gray-600 mb-6">
+                    Add your favorite photos of us together here. Replace the placeholder gradients with our memories. 📸
+                </p>
+                <code class="text-sm bg-gray-100 px-4 py-2 rounded-lg inline-block text-gray-700">
+                    &lt;img src="our-photo.jpg" alt="memory" class="w-full h-full object-cover"&gt;
+                </code>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- LOVE NOTES SECTION -->
+    <section class="py-20 px-4 relative">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-4 dancing-script" data-aos="fade-up">
+                <span style="background: linear-gradient(135deg, #FF69B4, #D4C5F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dear Beatrice</span>
+            </h2>
+            <p class="text-center text-gray-500 mb-16 text-lg" data-aos="fade-up" data-aos-delay="100">
+                Letters from my heart to yours
+            </p>
+
+            <div class="max-w-3xl mx-auto space-y-8">
+                <!-- Love Note 1 -->
+                <div class="glass rounded-2xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-start gap-4">
+                        <span class="text-4xl">💝</span>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3 text-gray-700">To the Most Beautiful Girl</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Beatrice, you make life softer and happier just by being yourself. The way you love, the way you care, the way you show up for the people you care about – it's extraordinary. I fall in love with you more and more every single day. You're not just my girlfriend; you're my peace, my happiness, and my favorite person. Happy Birthday to the girl who has my whole heart. 💕
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Love Note 2 -->
+                <div class="glass rounded-2xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-start gap-4">
+                        <span class="text-4xl">✨</span>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3 text-gray-700">You Deserve Everything Beautiful</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Beatrice, you deserve every beautiful thing in this world and so much more. You deserve to be treated like the queen you are. You deserve love that's pure, genuine, and endless. And I promise you, I will spend every day loving you with all my heart. You make me want to be the best version of myself. Thank you for choosing me. 👑💖
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Love Note 3 -->
+                <div class="glass rounded-2xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-start gap-4">
+                        <span class="text-4xl">🎀</span>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3 text-gray-700">Thank You for Being My Everything</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Thank you, Beatrice, for being my peace, happiness, and favorite person all at once. Thank you for your patience with me, for believing in me, and for loving me unconditionally. You've changed my life in the most beautiful way. Every laugh, every hug, every moment with you is treasured. I'm so grateful for you, today and always. 🌹
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Love Note 4 -->
+                <div class="glass rounded-2xl p-8 card-hover glow-pulse" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-start gap-4">
+                        <span class="text-4xl">🌸</span>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-3 text-gray-700">Loving You is the Easiest Thing Ever</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                Beatrice, loving you is the easiest and most natural thing I've ever done. You don't need to do anything – just be yourself. Your presence alone is enough to make me the happiest person in the world. Happy Birthday to the girl I'm completely and utterly in love with. You make my heart so full. Forever yours. 💕✨
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SURPRISE SECTION -->
+    <section class="py-20 px-4 relative min-h-screen flex items-center justify-center">
+        <div class="container mx-auto text-center">
+            <h2 class="text-5xl md:text-6xl font-bold mb-4 dancing-script" data-aos="fade-up">
+                <span style="background: linear-gradient(135deg, #FF69B4, #D4C5F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">My Surprise For You</span>
+            </h2>
+            <p class="text-center text-gray-500 mb-12 text-lg" data-aos="fade-up" data-aos-delay="100">
+                A special message just for you, Beatrice
+            </p>
+
+            <div class="max-w-2xl mx-auto" data-aos="zoom-in" data-aos-delay="200">
+                <button class="btn-primary text-2xl py-6 px-10" id="surpriseBtn">
+                    Open My Heart Letter 📝
+                </button>
+
+                <div id="surpriseContent" class="hidden mt-12">
+                    <div class="glass rounded-3xl p-12 card-hover glow-pulse">
+                        <div class="mb-8 text-6xl">
+                            <span class="heart-animation">💖</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-6 text-gray-700 dancing-script">Dearest Beatrice,</h3>
+                        <div class="text-left space-y-4 mb-8">
+                            <p class="text-gray-600 leading-relaxed">
+                                Happy Birthday, my love. Today, I wanted to take a moment to tell you what you mean to me.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Since the day you came into my life, everything changed. The colors became brighter, the days became warmer, and my heart found its home in you. You are not just my girlfriend – you are my best friend, my greatest love, and my answer to every prayer.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                I love the way you laugh, even at my silly jokes. I love the way you care so deeply about the people you love. I love your strength, your kindness, your beauty inside and out. I love who you are when nobody's watching, and I love the woman you're becoming.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Thank you for loving me, for believing in me, and for being patient with me. Thank you for all the beautiful memories we've created together. Every moment with you is a treasure I hold close to my heart.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Beatrice, you deserve all the happiness in the world. I promise to spend the rest of my days loving you, cherishing you, and making you smile the way you make me smile.
+                            </p>
+                            <p class="text-gray-600 leading-relaxed font-semibold">
+                                I love you more than words could ever express.
+                            </p>
+                        </div>
+                        <div class="text-5xl mb-6">
+                            💖  ✨  💖
+                        </div>
+                        <p class="text-gray-600 italic dancing-script text-lg">
+                            Forever yours,<br>Your Love 💕
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CELEBRATION SECTION -->
+    <section class="py-20 px-4 relative bg-white bg-opacity-30">
+        <div class="container mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-4 dancing-script" data-aos="fade-up">
+                <span style="background: linear-gradient(135deg, #FF69B4, #D4C5F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Celebrate Beatrice</span>
+            </h2>
+            <p class="text-center text-gray-500 mb-16 text-lg" data-aos="fade-up" data-aos-delay="100">
+                Because today is all about YOU
+            </p>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- Celebration Message -->
+                <div class="glass rounded-3xl p-12 text-center card-hover mb-12" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-7xl mb-6 heart-animation">💕</div>
+                    <h3 class="text-3xl font-bold mb-4 text-gray-700">Today is Your Special Day, My Love</h3>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Beatrice, today we celebrate YOU – the most beautiful, kind-hearted, amazing person I know. You deserve all the happiness, all the love, and all the beautiful things in this world. So go ahead and celebrate yourself, because you are absolutely incredible. I love you so much. 🎂✨
+                    </p>
+                </div>
+
+                <!-- Celebration Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="countdown-item">
+                        <div class="countdown-number" style="font-size: 2.5rem; color: #FF69B4;">∞</div>
+                        <p class="text-gray-600 mt-2">Times I'll Love You</p>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number">365+</div>
+                        <p class="text-gray-600 mt-2">Days Together To Cherish</p>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number">100%</div>
+                        <p class="text-gray-600 mt-2">My Heart Belongs To You</p>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number">💖</div>
+                        <p class="text-gray-600 mt-2">Beatrice's Beauty Level</p>
+                    </div>
+                </div>
+
+                <!-- Fireworks Text -->
+                <div class="text-center mt-16" data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-6xl mb-8">
+                        <span class="sparkle">💖</span>
+                        <span class="sparkle" style="animation-delay: 0.2s;">✨</span>
+                        <span class="sparkle" style="animation-delay: 0.4s;">🌟</span>
+                        <span class="sparkle" style="animation-delay: 0.6s;">✨</span>
+                    </p>
+                    <p class="text-2xl text-gray-600 dancing-script mb-4">
+                        Happy Birthday, Beatrice! 🎂
+                    </p>
+                    <p class="text-lg text-gray-600">
+                        You deserve all the happiness in the world today and every day. 💕
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION -->
+    <footer class="relative py-16 px-4 bg-gradient-to-t from-pink-100 to-transparent">
+        <div class="container mx-auto text-center">
+            <div class="mb-8 float-animation">
+                <span class="text-6xl">💖</span>
+            </div>
+
+            <h3 class="text-4xl font-bold mb-6 dancing-script text-gray-700">
+                Forever Grateful For You, <span style="background: linear-gradient(135deg, #FF69B4, #D4C5F9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Beatrice</span>
+            </h3>
+
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed text-lg">
+                This website is my way of telling you what my heart feels every single day. You are my greatest blessing, my favorite person, and the love of my life. Thank you for being you, for loving me, and for making life beautiful. Every day with you is a gift I never take for granted. I love you infinitely. 💕✨
+            </p>
+
+            <!-- Social Icons -->
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:scale-110 transition-transform">
+                    <i class="fab fa-instagram text-pink-600"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:scale-110 transition-transform">
+                    <i class="fab fa-twitter text-pink-600"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:scale-110 transition-transform">
+                    <i class="fab fa-facebook text-pink-600"></i>
+                </a>
+            </div>
+
+            <!-- Floating hearts footer -->
+            <div class="flex justify-center gap-4 mb-8 text-3xl">
+                <span class="float-animation">💗</span>
+                <span class="float-animation" style="animation-delay: 0.5s;">💖</span>
+                <span class="float-animation" style="animation-delay: 1s;">💕</span>
+            </div>
+
+            <p class="text-gray-500 text-sm">
+                © 2026 Made with 💖 by Me  to you  Beatrice, the love of my life.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Particles Container -->
+    <script>
+        // Particle animation
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.background = ['#FFB6D9', '#D4C5F9', '#FFE5F0', '#FFFFFF'][Math.floor(Math.random() * 4)];
+                particle.style.boxShadow = '0 0 20px ' + ['#FFB6D9', '#D4C5F9'][Math.floor(Math.random() * 2)];
+                particle.style.animation = `float ${3 + Math.random() * 3}s ease-in-out infinite`;
+                particle.style.zIndex = '1';
+                container.appendChild(particle);
+            }
+        }
+
+        // Floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['💗', '💖', '💕', '✨'][Math.floor(Math.random() * 4)];
+            heart.className = 'floating-heart';
+            heart.style.left = Math.random() * 100 + '%';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        // Scroll progress
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // Cursor glow
+        document.addEventListener('mousemove', (e) => {
+            const cursorGlow = document.getElementById('cursorGlow');
+            cursorGlow.style.left = e.clientX - 15 + 'px';
+            cursorGlow.style.top = e.clientY - 15 + 'px';
+        });
+
+        // Music toggle
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                isPlaying = false;
+            } else {
+                bgMusic.play();
+                musicToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                isPlaying = true;
+            }
+        });
+
+        // Surprise button
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseContent = document.getElementById('surpriseContent');
+
+        surpriseBtn.addEventListener('click', function(e) {
+            // Confetti
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // Show content
+            surpriseContent.classList.remove('hidden');
+            surpriseBtn.style.opacity = '0.5';
+            surpriseBtn.disabled = true;
+
+            // Create floating hearts
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 200);
+            }
+        });
+
+        // Open surprise button
+        document.getElementById('openSurpriseBtn').addEventListener('click', () => {
+            document.querySelector('#surpriseBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Button ripple effect
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                this.appendChild(ripple);
+            });
+        });
+
+        // AOS initialization
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: false,
+            mirror: true
+        });
+
+        // Create particles
+        createParticles();
+
+        // Create floating hearts periodically
+        setInterval(createFloatingHeart, 2000);
+
+        // Typing animation for hero subtitle
+        const elements = document.querySelectorAll('.typing');
+        elements.forEach(el => {
+            const text = el.innerHTML;
+            el.innerHTML = '';
+            let i = 0;
+            const type = () => {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            };
+            type();
+        });
+
+        // Special animations for Beatrice mentions
+        document.querySelectorAll('h1, h2, h3, p').forEach(el => {
+            if (el.textContent.includes('Beatrice')) {
+                el.addEventListener('mouseenter', function() {
+                    // Create heart burst effect
+                    for (let i = 0; i < 3; i++) {
+                        setTimeout(() => {
+                            createFloatingHeart();
+                        }, i * 100);
+                    }
+                });
+            }
+        });
+
+        // Add special glow to page when scrolling through it
+        window.addEventListener('scroll', () => {
+            const scrollPercentage = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            
+            // Add subtle pulsing glow effect to sections as you scroll
+            if (scrollPercentage > 25 && scrollPercentage < 75) {
+                document.querySelectorAll('section').forEach(section => {
+                    if (section.getBoundingClientRect().top < window.innerHeight && section.getBoundingClientRect().bottom > 0) {
+                        section.style.filter = 'brightness(1.05)';
+                    }
+                });
+            }
+        });
+
+        // Create heart rain effect on page load
+        setTimeout(() => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createFloatingHeart();
+                }, i * 300);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
